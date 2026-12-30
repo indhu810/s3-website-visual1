@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S3 Website Visual — Host a Static Website on AWS S3 with ACLs</title>
+<meta name="description" content="Animated, beginner-friendly interactive diagram: host a static website on AWS S3 using ACLs, with four ways to upload files.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>🪣 S3 Website Visual</h1>
+    <p>How indhu opens his rented display shop (an S3 bucket) to the public — using ACLs, no bucket policy.</p>
+  </div>
+  <div class="top-actions">
+    <span class="brand">#Buildwithvinit</span>
+    <button id="themeToggle" type="button" aria-label="Toggle light and dark theme">☀️ Light</button>
+  </div>
+</header>
+<main class="layout">
+  <aside class="sidebar" aria-label="Steps">
+    <div class="controls">
+      <button id="playBtn" type="button">⏸ Pause auto-play</button>
+      <button id="resetBtn" type="button">↺ Reset</button>
+      <button id="prevBtn" type="button">← Previous</button>
+      <button id="nextBtn" type="button">Next →</button>
+    </div>
+    <nav id="stepList" class="step-list" aria-label="Diagram steps"></nav>
+    <section class="legend" aria-label="Legend of moving objects">
+      <h2>Legend — moving objects</h2>
+      <ul>
+        <li><span>📄</span> File = upload</li>
+        <li><span>🔑</span> Key = AWS credentials</li>
+        <li><span>✉️</span> Envelope = HTTP request</li>
+        <li><span>✅</span> Green check = page loaded</li>
+        <li><span>❌</span> Red cross = 403 blocked</li>
+        <li><span>🔒</span> Lock = ACL permission check</li>
+        <li><span>🔍</span> Magnifying glass = troubleshooting</li>
+      </ul>
+      <p class="legend-note">Dashed paths show the route each object travels.</p>
+    </section>
+  </aside>
+  <section class="stage-wrap">
+    <div class="svg-scroll">
+    <svg id="diagram" viewBox="0 0 1100 620" role="img" aria-label="Animated diagram of hosting a static website on AWS S3 using ACLs">
+      <defs>
+        <path id="pathUpload" d="M250,210 C380,120 560,120 700,200"></path>
+        <path id="pathKey" d="M250,300 C400,380 560,380 700,300"></path>
+        <path id="pathHttp" d="M270,490 C450,450 650,450 790,360"></path>
+        <path id="pathCheck" d="M760,360 C650,450 420,490 280,500"></path>
+        <path id="pathCross" d="M730,340 C620,440 430,480 290,505"></path>
+        <path id="pathLock" d="M640,470 C700,430 740,400 770,340"></path>
+        <path id="pathSearch" d="M120,560 C400,590 750,590 980,540"></path>
+      </defs>
+      <g class="comp" data-min="1">
+        <rect x="40" y="120" width="210" height="230" rx="18" class="card home-card"></rect>
+        <text x="145" y="152" class="svg-title" text-anchor="middle">🏠 indhu at home</text>
+        <text x="145" y="176" class="svg-small" text-anchor="middle">AWS Cloud engineer</text>
+        <rect x="80" y="195" width="130" height="82" rx="8" class="screen"></rect>
+        <text x="145" y="232" class="svg-icon" text-anchor="middle">💻</text>
+        <text x="145" y="260" class="svg-small" text-anchor="middle">home computer</text>
+        <text x="145" y="305" class="svg-label" text-anchor="middle">📄 index.html</text>
+        <text x="145" y="328" class="svg-label" text-anchor="middle">📄 error.html</text>
+      </g>
+      <g class="comp" data-min="2">
+        <rect x="285" y="95" width="230" height="250" rx="18" class="card tool-card"></rect>
+        <text x="400" y="127" class="svg-title" text-anchor="middle">🧰 4 ways to stock</text>
+        <text x="400" y="150" class="svg-small" text-anchor="middle">the shop</text>
+        <g class="tool" data-min="2"><rect x="310" y="165" width="180" height="34" rx="8"></rect><text x="400" y="188" text-anchor="middle">1 · S3 Console</text></g>
+        <g class="tool" data-min="3"><rect x="310" y="208" width="180" height="34" rx="8"></rect><text x="400" y="231" text-anchor="middle">2 · CMD + AWS CLI</text></g>
+        <g class="tool" data-min="4"><rect x="310" y="251" width="180" height="34" rx="8"></rect><text x="400" y="274" text-anchor="middle">3 · Git Bash</text></g>
+        <g class="tool" data-min="5"><rect x="310" y="294" width="180" height="34" rx="8"></rect><text x="400" y="317" text-anchor="middle">4 · WinSCP</text></g>
+      </g>
+      <g class="comp" data-min="1">
+        <ellipse cx="575" cy="455" rx="105" ry="48" class="cloud"></ellipse>
+        <text x="575" y="450" class="svg-title" text-anchor="middle">☁️ Internet</text>
+        <text x="575" y="474" class="svg-small" text-anchor="middle">files &amp; requests travel here</text>
+      </g>
+      <g class="comp" data-min="1">
+        <rect x="660" y="90" width="390" height="330" rx="20" class="bucket"></rect>
+        <path d="M660,150 L1050,150 L1015,105 L695,105 Z" class="awning"></path>
+        <text x="855" y="140" class="svg-title light" text-anchor="middle">🪣 S3 BUCKET — the rented display shop</text>
+        <text x="855" y="178" class="svg-label" text-anchor="middle">BUCKET-NAME · ap-south-1 (Mumbai)</text>
+        <text x="855" y="200" class="svg-small" text-anchor="middle">Object Ownership: ACLs enabled · Bucket owner preferred</text>
+        <text x="855" y="222" class="svg-small warn" text-anchor="middle">Block all public access: UNTICKED + warning acknowledged</text>
+        <text x="855" y="244" class="svg-small" text-anchor="middle">Static website hosting: ENABLED · No bucket policy</text>
+        <rect x="695" y="262" width="150" height="92" rx="10" class="window"></rect>
+        <text x="770" y="292" class="svg-icon" text-anchor="middle">🪟</text>
+        <text x="770" y="318" class="svg-label" text-anchor="middle">index.html</text>
+        <text x="770" y="338" class="svg-small" text-anchor="middle">front window</text>
+        <rect x="865" y="262" width="150" height="92" rx="10" class="sorry"></rect>
+        <text x="940" y="292" class="svg-icon" text-anchor="middle">🪧</text>
+        <text x="940" y="318" class="svg-label" text-anchor="middle">error.html</text>
+        <text x="940" y="338" class="svg-small" text-anchor="middle">“sorry” board</text>
+        <text x="770" y="385" class="svg-small" text-anchor="middle">📁 css/ &nbsp; 📁 js/</text>
+        <text x="940" y="385" class="svg-small" text-anchor="middle">items on display</text>
+      </g>
+      <g class="comp" data-min="1">
+        <rect x="660" y="420" width="390" height="34" rx="8" class="shutter"></rect>
+        <text x="855" y="442" class="svg-label" text-anchor="middle">🚪 Main shutter = Block Public Access (opened for this shop)</text>
+      </g>
+      <g class="comp" data-min="6">
+        <rect x="695" y="235" width="320" height="24" rx="12" class="acl-banner"></rect>
+        <text x="855" y="252" class="svg-small" text-anchor="middle">🏷️ ACL sticker on every item: public-read (Everyone: Read)</text>
+        <text x="720" y="275" class="sticker">🏷️</text>
+        <text x="890" y="275" class="sticker">🏷️</text>
+      </g>
+      <g class="comp" data-min="1">
+        <rect x="625" y="500" width="430" height="58" rx="12" class="endpoint"></rect>
+        <text x="840" y="524" class="svg-label" text-anchor="middle">📍 Shop address = website endpoint (HTTP only)</text>
+        <text x="840" y="546" class="svg-small mono" text-anchor="middle">http://BUCKET-NAME.s3-website.ap-south-1.amazonaws.com</text>
+      </g>
+      <g class="comp" data-min="8">
+        <rect x="55" y="430" width="215" height="120" rx="16" class="card visitor-card"></rect>
+        <text x="162" y="462" class="svg-title" text-anchor="middle">🧑 Visitor</text>
+        <text x="162" y="492" class="svg-icon" text-anchor="middle">🌐</text>
+        <text x="162" y="520" class="svg-small" text-anchor="middle">visitor’s browser</text>
+      </g>
+      <g class="comp" data-min="7">
+        <rect x="285" y="365" width="250" height="150" rx="16" class="card error-card"></rect>
+        <text x="410" y="394" class="svg-title" text-anchor="middle">⚠️ Common errors</text>
+        <text x="410" y="420" class="svg-small" text-anchor="middle">403 · 404 · NoSuchWebsiteConfiguration</text>
+        <text x="410" y="444" class="svg-small" text-anchor="middle">AccessControlListNotSupported</text>
+        <text x="410" y="468" class="svg-small" text-anchor="middle">greyed-out “Make public” · wrong Content-Type</text>
+        <text x="410" y="492" class="svg-small" text-anchor="middle">CLI credentials not configured</text>
+      </g>
+      <g class="comp flow" data-min="8">
+        <path d="M250,235 L285,235" class="flow-line"></path>
+        <path d="M515,235 L660,235" class="flow-line"></path>
+        <text x="575" y="220" class="svg-small" text-anchor="middle">upload →</text>
+        <text x="445" y="552" class="svg-small" text-anchor="middle">HTTP request → endpoint → page ✅</text>
+      </g>
+      <use href="#pathUpload" class="dashed upload-path comp" data-min="2"></use>
+      <use href="#pathKey" class="dashed key-path comp" data-min="3"></use>
+      <use href="#pathHttp" class="dashed http-path comp" data-min="8"></use>
+      <use href="#pathLock" class="dashed lock-path comp" data-min="6"></use>
+      <use href="#pathSearch" class="dashed search-path comp" data-min="7"></use>
+      <text class="moving comp" data-min="2">📄<animateMotion dur="5s" repeatCount="indefinite"><mpath href="#pathUpload"></mpath></animateMotion></text>
+      <text class="moving comp" data-min="3">🔑<animateMotion dur="6s" repeatCount="indefinite"><mpath href="#pathKey"></mpath></animateMotion></text>
+      <text class="moving comp" data-min="8">✉️<animateMotion dur="5s" repeatCount="indefinite"><mpath href="#pathHttp"></mpath></animateMotion></text>
+      <text class="moving comp" data-min="8">✅<animateMotion dur="5s" begin="1.2s" repeatCount="indefinite"><mpath href="#pathCheck"></mpath></animateMotion></text>
+      <text class="moving comp" data-min="7">❌<animateMotion dur="5s" repeatCount="indefinite"><mpath href="#pathCross"></mpath></animateMotion></text>
+      <text class="moving comp" data-min="6">🔒<animateMotion dur="6s" repeatCount="indefinite"><mpath href="#pathLock"></mpath></animateMotion></text>
+      <text class="moving comp" data-min="7">🔍<animateMotion dur="7s" repeatCount="indefinite"><mpath href="#pathSearch"></mpath></animateMotion></text>
+      <text x="550" y="602" class="svg-small footer-note" text-anchor="middle">#Buildwithvinit · Upload only public website files · Never put access keys or private data in the bucket · Endpoint is HTTP only — use CloudFront for HTTPS</text>
+    </svg>
+    </div>
+    <article class="caption" aria-live="polite">
+      <p class="step-kicker" id="capKicker"></p>
+      <h2 id="capTitle"></h2>
+      <div class="caption-grid">
+        <section><h3>In Plain Words</h3><p id="capPlain"></p></section>
+        <section><h3>Technical Explanation</h3><p id="capTech"></p></section>
+        <section><h3>Commands</h3><pre id="capCommands"></pre></section>
+        <section><h3>Watch the Picture</h3><p id="capWatch"></p></section>
+      </div>
+      <p class="safety" id="capSafety"></p>
+    </article>
+  </section>
+</main>
+<footer>
+  <p>Learning project — AWS recommends keeping ACLs disabled for most use cases. This ACL method is for learning. <strong>#Buildwithvinit</strong></p>
+</footer>
+<script src="js/app.js"></script>
+</body>
+</html>
